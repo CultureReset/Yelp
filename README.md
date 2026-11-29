@@ -1,5 +1,7 @@
 # Yelp for Business — Rebuild Blueprint
 
+> **Where this fits:** a standalone Aug 2026 rebuild of a review-site business dashboard (Next.js, Drizzle, Postgres), kept as a reference for claim flows, role permissions and moderated listing edits. It has no connection to `gcr-api-clean`, the Ghost box, Jarvis, Paperclip or the phone, and nothing in the repo shows a deployment. Default branch `main`, last commit Aug 30, 2026.
+
 A complete build specification for the **business side** of a Yelp-class local
 commerce platform: the login and account-claiming process, and every section,
 slot, and control of the business owner dashboard.
@@ -79,12 +81,12 @@ Signing in as both is the fastest way to see the permission layer working.
 | Home | Working — attention row, 30-day snapshot with sparklines, activity feed, profile strength |
 | Reviews | Working — filters, distribution, reply coverage, publish/edit replies, draft autosave, reporting |
 | Business info | Working — card editing through the edit/moderation pipeline, pending-edit list, hours display |
-| Analytics | Rollup pipeline and metric definitions built; panels partially wired |
-| Inbox, Photos, Menu, Programs, Billing, Settings | Specified and routed; slot-level scaffolds pending implementation |
+| Analytics | Rollup pipeline, metric definitions and dashboard panels |
+| Inbox, Photos, Menu, Programs, Billing, Settings | Working UI (built in the last commits, Aug 30), each in `src/app/dashboard/<section>/page.tsx` |
+| Claiming | Claim and verification flow at `/claim` and `/claim/[id]` |
+| Phone | PWA with offline page and service worker; packaged for Google Play as a Trusted Web Activity (see [`android/README.md`](android/README.md); the asset-link fingerprints are still to fill in) |
 
-Each scaffolded section lists its slots with build status, so the gap between
-the specification and the implementation is visible in the product rather than
-tracked separately.
+`tools/build-map.mjs` regenerates the UX map of screens and roles.
 
 ## The architectural rule, enforced
 
@@ -99,5 +101,5 @@ while a description change goes live.
 ```bash
 npm run typecheck   # strict TypeScript, zero errors
 npm test            # permission matrix unit tests
-node e2e/flows.mjs  # see e2e/README.md
+node e2e/flows.mjs  # see e2e/README.md (also permissions, claim, android viewport, screenshots)
 ```
